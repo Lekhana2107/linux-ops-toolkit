@@ -9,3 +9,11 @@ if [ "$usage" -gt 80 ]; then
 else
    echo "OK: disk is ${usage}% full"
 fi 
+
+mem=$(free | awk '/Mem:/ {printf "%d", $3/$2*100}')
+if [ "$mem" -gt 80 ]; then
+   echo "Warning: memory is ${mem}% used"
+else
+   echo "OK: memory is ${mem}% used"
+fi
+
