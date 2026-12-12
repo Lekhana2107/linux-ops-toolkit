@@ -2,25 +2,30 @@
 echo "Server health check"
 date
 
+log() {
+  echo "$(date '+%Y-%m-%d %H:%M:%S') $1" | tee -a logs/health.log
+}
+
 usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
 
 if [ "$usage" -gt 80 ]; then 
-   echo "Warning: disk is ${usage}% full"
+   log "Warning: disk is ${usage}% full"
 else
-   echo "OK: disk is ${usage}% full"
+   log "OK: disk is ${usage}% full"
 fi 
 
 mem=$(free | awk '/Mem:/ {printf "%d", $3/$2*100}')
 if [ "$mem" -gt 80 ]; then
-   echo "Warning: memory is ${mem}% used"
+   log "Warning: memory is ${mem}% used"
 else
-   echo "OK: memory is ${mem}% used"
+   log "OK: memory is ${mem}% used"
 fi
 
-cpu=$(top -bn1 | awk '/Cpu\(s\)/ {printf "%d", 100-$8}')
+cpu=$(vmstat 1 2 | tail -1 | awk '{print 100-$15}')
 
 if [ "$cpu" -gt 80 ]; then
-  echo "WARNING: CPU is ${cpu}% used"
+  log "WARNING: CPU is ${cpu}% used"
 else
-  echo "OK: CPU is ${cpu}% used"
+  log "OK: CPU is ${cpu}% used"
 fi
+
