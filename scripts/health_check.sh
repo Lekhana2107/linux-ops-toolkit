@@ -17,3 +17,10 @@ else
    echo "OK: memory is ${mem}% used"
 fi
 
+cpu=$(top -bn1 | awk '/Cpu\(s\)/ {printf "%d", 100-$8}')
+
+if [ "$cpu" -gt 80 ]; then
+  echo "WARNING: CPU is ${cpu}% used"
+else
+  echo "OK: CPU is ${cpu}% used"
+fi
