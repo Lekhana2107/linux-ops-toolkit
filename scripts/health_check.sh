@@ -1,4 +1,12 @@
 #!/bin/bash
+disk_limit=80
+
+while getopts "d:" opt; do
+  case $opt in
+    d) disk_limit=$OPTARG ;;
+  esac
+done
+
 echo "Server health check"
 date
 
@@ -8,7 +16,7 @@ log() {
 
 usage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')
 
-if [ "$usage" -gt 80 ]; then 
+if [ "$usage" -gt "$disk_limit" ]; then 
    log "Warning: disk is ${usage}% full"
 else
    log "OK: disk is ${usage}% full"
