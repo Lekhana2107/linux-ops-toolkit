@@ -1,0 +1,14 @@
+username,full_name,team,shell,sudo
+alice,Alice Meyer,devops,/bin/bash,yes
+bob,Bob Schmidt,devops,/bin/bash,no
+carol,Carol Weber,qa,/bin/bash,no
+david,David Fischer,dev,/bin/bash,no
+emma,Emma Wagner,dev,/bin/bash,no
+farah,Farah Khan,data,/bin/bash,no
+george,George Becker,qa,/bin/sh,no
+hana,Hana Sato,devops,/bin/bash,yes
+ivan,Ivan Petrov,dev,/bin/bash,no
+julia,Julia Hoffmann,data,/bin/bash,no
+testuser1,Test User,devops,/bin/bash,no
+alice,Alice Meyer,devops,/bin/bash,yes
+
