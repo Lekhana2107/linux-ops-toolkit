@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 disk_limit=80
 status=0
 
@@ -6,6 +7,7 @@ status=0
 while getopts "d:" opt; do
   case $opt in
     d) disk_limit=$OPTARG ;;
+    *) echo "Usage: $0 [-d disk_limit]"; exit 1 ;;
   esac
 done
 
@@ -37,7 +39,7 @@ cpu=$(vmstat 1 2 | tail -1 | awk '{print 100-$15}')
 
 if [ "$cpu" -gt 80 ]; then
   log "WARNING: CPU is ${cpu}% used"
-  status = 1
+  status=1
 else
   log "OK: CPU is ${cpu}% used"
 fi

@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 log_dir=${1:-tests/old-logs}
 compress_days=7
