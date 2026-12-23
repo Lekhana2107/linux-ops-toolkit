@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 disk_limit=80
 status=0
 

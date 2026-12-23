@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 log_file=${1:-tests/sample-data/access.log}
 

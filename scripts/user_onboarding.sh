@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "ERROR: run this script with sudo"
